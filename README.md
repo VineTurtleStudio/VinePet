@@ -8,6 +8,8 @@
 
 `桌面宠物` · `现役` · `Tauri 2 + React`
 
+[![Build](https://github.com/VineTurtleStudio/VinePet/actions/workflows/build.yml/badge.svg)](https://github.com/VineTurtleStudio/VinePet/actions/workflows/build.yml)
+
 <a href="#-简体中文">简体中文</a> ·
 <a href="#-繁體中文">繁體中文</a> ·
 <a href="#-english">English</a> ·
@@ -33,12 +35,14 @@
 | Rust | ≥ 1.77（Tauri 2 要求） |
 | 系统 | Windows 10/11（需 WebView2）· macOS 13+ · Ubuntu 22+ |
 
+> CI：GitHub Actions 在 Ubuntu / Windows / macOS 三平台执行质量门禁（前端构建 + `cargo check` + `cargo test`）并打包原生包。CI 产物未签名，仅供测试。
+
 ### 快速开始
 
 ```bash
 npm install        # 安装前端依赖
 npm run tauri:dev  # 开发模式：打开透明宠物窗口
-npm run tauri:build # 打包（Windows 下产出 NSIS 安装包）
+npm run tauri:build # 打包本平台原生包（Windows NSIS/MSI · macOS app/dmg · Linux deb/rpm/AppImage）
 ```
 
 只想调界面时可以只跑前端：
@@ -89,7 +93,8 @@ scripts/            辅助脚本（截图等）
 
 - **窗口一片空白**：确认 WebView2 已安装（Win10 老版本可能没有）
 - **点击穿透失效**：部分游戏全屏独占模式下会抢占输入，切回窗口模式试试
-- **打包体积**：默认 NSIS 安装包；需要绿色版可自行改 `tauri.conf.json` 的 bundle 目标
+- **打包产物**：`bundle.targets` 为 `all`，按当前系统产出原生包（Windows NSIS/MSI、macOS app/dmg、Linux deb/rpm/AppImage）；只要其中一种可在 `tauri.conf.json` 或 `tauri build --bundles` 指定
+- **macOS 透明窗口**：`app.macOSPrivateApi` 已开启（对应 Cargo 的 `macos-private-api` feature），宠物窗口的透明背景在 macOS 上才能生效
 
 > 开发细节（里程碑、插件 API、宠物包 schema）见 [docs/DEVELOPMENT.md](./docs/DEVELOPMENT.md)。
 
@@ -107,12 +112,14 @@ scripts/            辅助脚本（截图等）
 | Rust | ≥ 1.77（Tauri 2 需求） |
 | 系統 | Windows 10/11（需 WebView2）· macOS 13+ · Ubuntu 22+ |
 
+> CI：GitHub Actions 在 Ubuntu / Windows / macOS 三平台執行品質門檻（前端建置 + `cargo check` + `cargo test`）並打包原生包。CI 產物未簽章，僅供測試。
+
 ### 快速開始
 
 ```bash
 npm install
 npm run tauri:dev   # 開發模式
-npm run tauri:build # 打包（Windows 產出 NSIS 安裝檔）
+npm run tauri:build # 打包本平台原生包（Windows NSIS/MSI · macOS app/dmg · Linux deb/rpm/AppImage）
 ```
 
 只調介面時可只跑前端：`npm run dev`
@@ -155,12 +162,14 @@ A desktop pet built with **Tauri 2 + React + TypeScript**: transparent frameless
 | Rust | ≥ 1.77 (required by Tauri 2) |
 | OS | Windows 10/11 (WebView2) · macOS 13+ · Ubuntu 22+ |
 
+> CI: GitHub Actions runs the quality gate (frontend build + `cargo check` + `cargo test`) and bundles native packages on Ubuntu, Windows and macOS. CI artifacts are unsigned and meant for testing only.
+
 ### Quick start
 
 ```bash
 npm install
 npm run tauri:dev    # development window
-npm run tauri:build  # bundle (NSIS installer on Windows)
+npm run tauri:build  # bundle native packages for this platform (NSIS/MSI on Windows · app/dmg on macOS · deb/rpm/AppImage on Linux)
 ```
 
 Frontend only: `npm run dev`
@@ -203,12 +212,14 @@ scripts/            helper scripts
 | Rust | ≥ 1.77（Tauri 2 の要件） |
 | OS | Windows 10/11（WebView2）· macOS 13+ · Ubuntu 22+ |
 
+> CI：GitHub Actions が Ubuntu / Windows / macOS の 3 プラットフォームで品質ゲート（フロントエンドビルド + `cargo check` + `cargo test`）とネイティブパッケージのビルドを実行します。CI の成果物は未署名で、テスト用途のみです。
+
 ### クイックスタート
 
 ```bash
 npm install
 npm run tauri:dev    # 開発モード
-npm run tauri:build  # パッケージ（Windows は NSIS インストーラ）
+npm run tauri:build  # 現プラットフォーム向けネイティブパッケージ（Windows は NSIS/MSI、macOS は app/dmg、Linux は deb/rpm/AppImage）
 ```
 
 フロントのみ：`npm run dev`

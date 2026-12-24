@@ -10,6 +10,7 @@
     "frontendDist": "../dist"
   },
   "app": {
+    "macOSPrivateApi": true,
     "windows": [
       {
         "label": "pet",
@@ -86,7 +87,7 @@
   },
   "bundle": {
     "active": true,
-    "targets": ["nsis"],
+    "targets": "all",
     "publisher": "VineTurtleStudio",
     "copyright": "Copyright © 2026 VineTurtleStudio",
     "shortDescription": "A 2D desktop pet with a plugin system.",
